@@ -1,57 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Expiry Tracker</title>
+    <meta name="google" content="notranslate"> <title>متابع تاريخ الانتهاء</title>
     
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23f59e0b'/><path d='M30 30h40v40h-40z' fill='white' opacity='0.3'/><path d='M50 20v20M50 60v20M20 50h20M60 50h20' stroke='white' stroke-width='8'/></svg>">
-    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Expiry%20Tracker%22,%22short_name%22:%22Expiry%22,%22display%22:%22standalone%22,%22background_color%22:%22%23fef3c7%22,%22theme_color%22:%22%23f59e0b%22,%22start_url%22:%22index.html%22}">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22متابع%20الانتهاء%22,%22short_name%22:%22الانتهاء%22,%22display%22:%22standalone%22,%22background_color%22:%22%23fef3c7%22,%22theme_color%22:%22%23f59e0b%22,%22start_url%22:%22index.html%22}">
 
     <style>
         :root { --warn: #f59e0b; --danger: #ef4444; --safe: #10b981; --bg: #fff7ed; }
-        * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
-        body { background: var(--bg); padding: 15px; display: flex; justify-content: center; margin: 0; }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: var(--bg); padding: 15px; display: flex; justify-content: center; margin: 0; direction: rtl; }
         .card { width: 100%; max-width: 500px; background: white; padding: 20px; border-radius: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         
-        h1 { font-size: 22px; color: #92400e; margin-bottom: 20px; text-align: center; }
+        h1 { font-size: 24px; color: #92400e; margin-bottom: 20px; text-align: center; }
         
-        .form-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; background: #fffbeb; padding: 15px; border-radius: 15px; border: 1px solid #fde68a; }
-        input { padding: 12px; border: 2px solid #fde68a; border-radius: 10px; font-size: 16px; outline: none; }
+        .form-group { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; background: #fffbeb; padding: 15px; border-radius: 15px; border: 1px solid #fde68a; }
+        label { font-weight: bold; color: #92400e; font-size: 14px; margin-bottom: -5px; }
+        input { padding: 12px; border: 2px solid #fde68a; border-radius: 10px; font-size: 16px; outline: none; text-align: right; }
         input:focus { border-color: var(--warn); }
-        #add-btn { background: var(--warn); color: white; border: none; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 16px; }
+        #add-btn { background: var(--warn); color: white; border: none; padding: 14px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 18px; margin-top: 5px; }
 
         .list-header { font-weight: bold; font-size: 14px; color: #b45309; margin-bottom: 10px; display: flex; justify-content: space-between; padding: 0 10px; }
         
         ul { list-style: none; padding: 0; }
         li { background: white; border: 1px solid #e5e7eb; padding: 15px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
         
-        .prod-info { display: flex; flex-direction: column; }
+        .prod-info { display: flex; flex-direction: column; flex-grow: 1; text-align: right; }
         .prod-name { font-weight: bold; font-size: 17px; color: #1e293b; }
-        .prod-date { font-size: 13px; color: #64748b; }
+        .prod-date { font-size: 13px; color: #64748b; margin-top: 4px; }
         
-        .days-left { font-weight: 800; padding: 5px 12px; border-radius: 20px; font-size: 14px; }
+        .days-left { font-weight: 800; padding: 6px 15px; border-radius: 20px; font-size: 14px; min-width: 90px; text-align: center; }
         .status-danger { background: #fee2e2; color: var(--danger); }
         .status-warn { background: #ffedd5; color: var(--warn); }
         .status-safe { background: #dcfce7; color: var(--safe); }
         
-        .del-btn { background: none; border: none; color: #cbd5e1; font-size: 20px; cursor: pointer; margin-left: 10px; }
+        .del-btn { background: none; border: none; color: #cbd5e1; font-size: 22px; cursor: pointer; margin-right: 15px; }
     </style>
 </head>
-<body>
-
-<div class="card">
-    <h1>Expiry Tracker</h1>
+<body class="notranslate"> <div class="card">
+    <h1>متابع صلاحية المنتجات</h1>
     
     <div class="form-group">
-        <input type="text" id="pName" placeholder="Product Name (e.g. Milk)" autocomplete="off">
+        <label>اسم المنتج</label>
+        <input type="text" id="pName" placeholder="مثال: حليب المراعي" autocomplete="off">
+        <label>تاريخ الانتهاء</label>
         <input type="date" id="pDate">
-        <button id="add-btn">Add to Inventory</button>
+        <button id="add-btn">إضافة للمخزون</button>
     </div>
 
     <div class="list-header">
-        <span>Product</span>
-        <span>Days Remaining</span>
+        <span>المنتج</span>
+        <span>الأيام المتبقية</span>
     </div>
     <ul id="pList"></ul>
 </div>
@@ -62,7 +63,7 @@
     const btn = document.getElementById('add-btn');
     const list = document.getElementById('pList');
 
-    let inventory = JSON.parse(localStorage.getItem('expiry_v1')) || [];
+    let inventory = JSON.parse(localStorage.getItem('expiry_v_ar')) || [];
 
     function calculateDays(expiryDate) {
         const today = new Date();
@@ -73,26 +74,32 @@
     }
 
     function render() {
-        // Sort: Closest expiry first
         inventory.sort((a, b) => new Date(a.date) - new Date(b.date));
-        
-        localStorage.setItem('expiry_v1', JSON.stringify(inventory));
+        localStorage.setItem('expiry_v_ar', JSON.stringify(inventory));
         list.innerHTML = '';
 
         inventory.forEach((item, i) => {
             const days = calculateDays(item.date);
             let statusClass = 'status-safe';
-            if (days <= 3) statusClass = 'status-danger';
-            else if (days <= 7) statusClass = 'status-warn';
+            let label = days + ' يوم';
+
+            if (days <= 0) {
+                statusClass = 'status-danger';
+                label = 'منتهي!';
+            } else if (days <= 3) {
+                statusClass = 'status-danger';
+            } else if (days <= 7) {
+                statusClass = 'status-warn';
+            }
 
             const li = document.createElement('li');
             li.innerHTML = `
                 <div class="prod-info">
                     <span class="prod-name">${item.name}</span>
-                    <span class="prod-date">Expires: ${item.date}</span>
+                    <span class="prod-date">ينتهي في: ${item.date}</span>
                 </div>
                 <div style="display:flex; align-items:center;">
-                    <span class="days-left ${statusClass}">${days <= 0 ? 'EXPIRED' : days + ' days'}</span>
+                    <span class="days-left ${statusClass}">${label}</span>
                     <button class="del-btn" onclick="remove(${i})">✕</button>
                 </div>
             `;
@@ -107,13 +114,15 @@
             dateIn.value = '';
             render();
         } else {
-            alert("Please enter both name and date");
+            alert("الرجاء إدخال اسم المنتج والتاريخ");
         }
     };
 
     window.remove = (i) => {
-        inventory.splice(i, 1);
-        render();
+        if(confirm("هل أنت متأكد من مسح هذا المنتج؟")) {
+            inventory.splice(i, 1);
+            render();
+        }
     };
 
     render();
